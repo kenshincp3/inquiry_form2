@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>お問い合わせ | 落とし物クラウド（仮）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F9FAFB;
+      --bg-deep: #F3F4F6;
+      --surface: #FFFFFF;
+      --surface-2: #F8FAFC;
+      --ink: #111827;
+      --ink-soft: #4B5563;
+      --muted: #6B7280;
+      --muted-strong: #4B5563;
+      --brand: #1C335C;
+      --brand-2: #0E7490;
+      --brand-hover: #132544;
+      --accent: #4338CA;
+      --border: #E5E7EB;
+      --ring: rgba(28, 51, 93, 0.18);
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --shadow-soft: 0 10px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+      color: var(--muted-strong);
+      background: linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='%23E5E7EB' fill-opacity='0.25'%3E%3Ccircle cx='10' cy='10' r='1'/%3E%3Ccircle cx='80' cy='40' r='1'/%3E%3Ccircle cx='140' cy='90' r='1'/%3E%3Ccircle cx='30' cy='120' r='1'/%3E%3C/g%3E%3C/svg%3E");
+      opacity: 0.45;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 36px 24px 60px;
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
+      color: white;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      box-shadow: 0 6px 20px rgba(28, 51, 93, 0.22);
+    }
+    .brand-text small {
+      display: block;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .ghost-link {
+      text-decoration: none;
+      color: var(--ink-soft);
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: white;
+      border: 1px solid var(--border);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ghost-link:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow);
+    }
+
+    .form-card {
+      background: var(--surface);
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 30px;
+      width: min(760px, 100%);
+      margin: 0 auto;
+      display: grid;
+      gap: 20px;
+    }
+    .form-head {
+      display: grid;
+      gap: 8px;
+    }
+    .form-head h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .form-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    form {
+      display: grid;
+      gap: 16px;
+    }
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+    .field label {
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid #D1D5DB;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-family: inherit;
+      background: white;
+      color: var(--muted-strong);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    }
+    .input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px var(--ring);
+      transform: translateY(-1px);
+    }
+    textarea { min-height: 120px; resize: vertical; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip-group input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .chip-group label {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid #D5D7DD;
+      background: #F6F7FA;
+      color: #374151;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .chip-group input:checked + label {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: white;
+      box-shadow: 0 4px 12px rgba(28, 51, 93, 0.2);
+    }
+
+    .upload {
+      border: 1px dashed #CBD5E1;
+      border-radius: 16px;
+      padding: 16px;
+      background: #F8FAFC;
+      display: grid;
+      gap: 6px;
+      position: relative;
+    }
+    .upload input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+    .upload strong {
+      font-size: 13px;
+      color: var(--brand);
+    }
+    .upload span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .consent {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 12.5px;
+      color: var(--muted-strong);
+    }
+    .consent input {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      accent-color: var(--brand);
+    }
+
+    .form-actions {
+      display: grid;
+      gap: 8px;
+    }
+    .primary-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      color: white;
+      background: var(--brand);
+      box-shadow: 0 4px 16px rgba(28, 51, 93, 0.28);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .primary-btn:hover {
+      background: var(--brand-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(28, 51, 93, 0.3);
+    }
+    .form-actions small {
+      color: var(--muted);
+      font-weight: 600;
+      text-align: center;
+    }
+
+    [data-animate] {
+      opacity: 0;
+      animation: rise 0.9s ease forwards;
+      animation-delay: var(--delay, 0s);
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      [data-animate] { animation: none; opacity: 1; }
+    }
+
+    @media (max-width: 980px) {
+      header { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 640px) {
+      .page { padding: 24px 16px 48px; }
+      .intro, .form-card { padding: 22px; }
+      .two-col { grid-template-columns: 1fr; }
+      .intro h1 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header data-animate style="--delay:0s;">
+      <div class="brand">
+        <div class="logo">LC</div>
+        <div class="brand-text">
+          <strong>落とし物クラウド（仮）</strong>
+          <small>旅館バックヤードの相棒</small>
+        </div>
+      </div>
+      <a class="ghost-link" href="#">よくあるご質問</a>
+    </header>
+
+    <section class="form-card" data-animate style="--delay:0.05s;">
+        <div class="form-head">
+          <h2>お問い合わせ</h2>
+          <p>落とし物に関するお問い合わせを承ります。内容を確認後、担当よりご連絡いたします。</p>
+        </div>
+
+        <form>
+          <div class="two-col">
+            <div class="field">
+              <label for="name">お名前</label>
+              <input class="input" id="name" type="text" placeholder="例: 山田 太郎">
+            </div>
+            <div class="field">
+              <label for="stay">宿泊日（任意）</label>
+              <input class="input" id="stay" type="date">
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="field">
+              <label for="email">メールアドレス</label>
+              <input class="input" id="email" type="email" placeholder="example@example.com">
+            </div>
+            <div class="field">
+              <label for="phone">電話番号</label>
+              <input class="input" id="phone" type="tel" placeholder="090-0000-0000">
+            </div>
+          </div>
+
+          <div class="field">
+            <label>ご連絡方法</label>
+            <div class="chip-group">
+              <input type="radio" id="pref-phone" name="contact_pref" checked>
+              <label for="pref-phone">電話</label>
+              <input type="radio" id="pref-mail" name="contact_pref">
+              <label for="pref-mail">メール</label>
+              <input type="radio" id="pref-line" name="contact_pref">
+              <label for="pref-line">LINE</label>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="field">
+              <label for="category">落とし物カテゴリ</label>
+              <select id="category">
+                <option>財布</option>
+                <option>スマートフォン</option>
+                <option>鍵</option>
+                <option>衣類</option>
+                <option>バッグ</option>
+                <option>その他</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="room">部屋番号（任意）</label>
+              <input class="input" id="room" type="text" placeholder="例: 301">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="message">特徴・状況</label>
+            <textarea id="message" placeholder="色、ブランド、拾得場所の心当たりなどをご記入ください。"></textarea>
+          </div>
+
+          <div class="field">
+            <label>写真（任意）</label>
+            <div class="upload">
+              <strong>クリックして写真を追加</strong>
+              <span>JPG/PNG 最大3枚まで</span>
+              <input type="file" multiple>
+            </div>
+          </div>
+
+          <label class="consent">
+            <input type="checkbox" checked>
+            <span>個人情報の取り扱いに同意します。内容に誤りがないことを確認しました。</span>
+          </label>
+
+          <div class="form-actions">
+            <button class="primary-btn" type="button">内容を送信する</button>
+            <small>送信内容を確認後、担当よりご連絡いたします。</small>
+          </div>
+        </form>
+    </section>
+  </div>
+</body>
+</html>
